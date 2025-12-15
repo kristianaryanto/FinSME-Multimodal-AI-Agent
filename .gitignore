@@ -1,0 +1,25 @@
+# --- Python & Backend ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# [cite_start]Specific Credential Files [cite: 31, 34]
+backend/credentials.json
+
+# --- Node.js & WhatsApp Bot ---
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# [cite_start]WhatsApp Session Data (Contains sensitive auth tokens) [cite: 2]
+.wwebjs_auth/
+whatsapp-bot/.wwebjs_auth/
+
+# --- Docker & System ---
+.DS_Store
+Thumbs.db

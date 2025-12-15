@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: backend-service
+    restart: unless-stopped
+    ports:
+      - "8811:8811"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - ./.env # Pastikan file .env ada di root proyek
+
+  whatsapp-bot:
+    build:
+      context: ./whatsapp-bot
+    container_name: whatsapp-bot-service
+    restart: unless-stopped
+    volumes:
+      # Mount kode dari host ke container
+      - ./whatsapp-bot:/usr/src/app
+      # Anonymouse volume untuk node_modules agar tidak tertimpa oleh host
+      # INI ADALAH PERBAIKANNYA
+      - /usr/src/app/node_modules 
+      # Volume untuk menyimpan sesi WhatsApp
+      - whatsapp_session:/usr/src/app/.wwebjs_auth
+    depends_on:
+      - backend
+
+volumes:
+  whatsapp_session:
